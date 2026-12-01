@@ -45,8 +45,13 @@ minutes. A copy of the data is also saved at `deals.json` next to it.
 ## Setup (all doable from a phone)
 
 ### 1. Get a free Best Buy API key
-Sign up at <https://developer.bestbuy.com> with your email address and activate
-the key from the email they send you.
+Sign up at <https://developer.bestbuy.com> and activate the key from the email
+they send you.
+
+Best Buy **rejects free email addresses** (Gmail, Yahoo, Outlook and so on) and
+.edu addresses. It says "Free email and .edu addresses are not allowed at this
+time." Sign up with an address at a domain you own (a custom domain is about
+$10/year), or with a work email if your employer allows that.
 
 ### 2. Get phone alerts with ntfy (free, no account)
 Install **ntfy** from the App Store or Play Store. Tap **+** and subscribe to a

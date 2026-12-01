@@ -815,8 +815,9 @@ def write_setup_page(directory: Path, cfg: Config) -> None:
         generated_at=time.time(),
         check_every_minutes=cfg.check_every_minutes,
         notice=(
-            "Almost there: add your free Best Buy API key (from developer.bestbuy.com) as a repository secret "
-            "named BBY_API_KEY under Settings → Secrets and variables → Actions, then run the workflow again."
+            "Almost there: add your free Best Buy API key (from developer.bestbuy.com; it needs a work or "
+            "custom-domain email, not Gmail or .edu) as a repository secret named BBY_API_KEY under "
+            "Settings → Secrets and variables → Actions, then run the workflow again."
         ),
         empty_message="Deals will show up here once the Best Buy API key is added.",
     )
