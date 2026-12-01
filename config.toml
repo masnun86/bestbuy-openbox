@@ -1,0 +1,76 @@
+# Best Buy open-box watcher settings.
+#
+# Your Best Buy API key does NOT go in this file. Set it as the BBY_API_KEY
+# environment variable (or a GitHub Actions secret). See README.md.
+
+zip_code = "19121"          # Philadelphia
+radius_miles = 25           # used for the store list and "in stock near you" notes
+check_every_minutes = 15    # only used with --loop
+local_stock_check = true    # add "new units in stock near 19121" to alerts
+max_category_pages = 10     # category watches read 100 products per page
+
+[notify]
+# Phone push alerts with the free ntfy app (iOS/Android): install it, tap +, and
+# subscribe to a topic name nobody would guess. Anyone who knows the name can
+# read your alerts. You can also set it as the NTFY_TOPIC environment variable.
+ntfy_topic = ""             # e.g. "philly-openbox-7k2q9x"
+ntfy_server = "https://ntfy.sh"
+
+# Optional: a Discord channel webhook URL (or DISCORD_WEBHOOK_URL env variable).
+discord_webhook = ""
+
+max_alerts_per_run = 10     # extra deals are sent on the next run
+
+# ---------------------------------------------------------------------------
+# Watchlist. Each [[watch]] picks which products to look at, then alerts when an
+# open-box offer passes its price test. Settings:
+#
+#   skus            exact Best Buy SKUs (find them with --find-sku "rog strix g16")
+#   category        a Best Buy category ID; scans every open-box offer in it
+#                   (find IDs with --find-category "oled")
+#   keywords        every entry must appear in the product name; use "a|b" for
+#                   either/or. Without skus or category, the keywords are used
+#                   to search Best Buy for matching products.
+#   exclude         skip products whose name contains any of these
+#   max_price       alert when the open-box price is at or under this
+#   min_percent_off alert when the open-box price is at least this % below the
+#                   product's current new price
+#   conditions      limit to conditions, e.g. ["excellent"]. Default: any.
+#
+# If you set both max_price and min_percent_off, an offer must pass both.
+# ---------------------------------------------------------------------------
+
+[[watch]]
+name = "PS5 console"
+keywords = ["playstation 5", "console"]
+exclude = ["controller", "headset", "cover", "faceplate", "stand", "charging"]
+max_price = 300
+
+[[watch]]
+name = "ASUS ROG Strix G16"
+keywords = ["rog strix g16"]
+max_price = 1200
+
+[[watch]]
+name = "RTX 5070 Ti+ laptops, 35% off or more"
+category = "abcat0502000"   # Laptops
+keywords = ["5070 ti|5080|5090"]
+min_percent_off = 35
+
+[[watch]]
+name = "OLED TVs, 40% off or more"
+category = "abcat0101000"   # TVs
+keywords = ["oled"]
+min_percent_off = 40
+
+[[watch]]
+name = "OLED monitor under $450"
+keywords = ["oled", "monitor"]
+exclude = ["mount", "arm", "cable"]
+max_price = 450
+
+# Example: watch exact SKUs (replace with real ones from --find-sku)
+# [[watch]]
+# name = "Specific items"
+# skus = ["6565837", "6576306"]
+# min_percent_off = 30
